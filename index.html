@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool By TThien✈️ - AI Robot Phân Tích MD5</title>
+    <meta name="description" content="Công cụ phân tích MD5 chuyên nghiệp với thống kê Tài/Xỉu và quản lý key cao cấp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Key Entry Gate -->
+    <div id="keyGate">
+        <div class="key-gate-card">
+            <div class="lock-icon">🔒</div>
+            <h1 class="key-gate-title">AI Robot MD5</h1>
+            <p class="key-gate-desc">Vui lòng nhập key để sử dụng công cụ</p>
+            
+            <div class="input-group">
+                <input type="text" id="keyInput" class="input-field" placeholder="Nhập key của bạn..." autocomplete="off">
+                <p id="keyError" class="error-msg">Key không hợp lệ. Vui lòng kiểm tra lại.</p>
+            </div>
+            
+            <button id="validateBtn" class="btn">Xác thực Key</button>
+            
+            <div class="contact-link">
+                Chưa có key? <a href="#" onclick="showContactPage(); return false;">Liên hệ để nhận key</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">🔑</div>
+                        <div class="logo-text">
+                            <h1>ADMIN_DANGTHIEN</h1>
+                            <p>AI Robot MD5</p>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="key-badge">
+                            Key: <span id="displayKey">********</span>
+                        </div>
+                        <div id="expiryBadge" class="expiry-badge success">
+                            ⏰ <span id="expiryText">Còn 5 ngày</span>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="container">
+                <div class="nav-items">
+                    <button class="nav-item active" onclick="showPage('dashboard')">📊 Tổng quan</button>
+                    <button class="nav-item" onclick="showPage('analysis')">✨ AI Robot MD5</button>
+                    <button class="nav-item" onclick="showPage('statistics')">📈 Thống kê</button>
+                    <button class="nav-item" onclick="showPage('contact')">💬 Liên hệ</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="page-header">
+                        <h2>Tổng Quan</h2>
+                        <p>Xem thống kê và hoạt động gần đây</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Phân tích hôm nay</p>
+                                    <h3 class="stat-value">1,247</h3>
+                                    <p class="stat-trend">📈 +12% so với hôm qua</p>
+                                </div>
+                                <div class="stat-icon">📊</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Key đang hoạt động</p>
+                                    <h3 class="stat-value">89</h3>
+                                    <p class="stat-trend">📈 +3 key mới</p>
+                                </div>
+                                <div class="stat-icon">🔑</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Tỷ lệ thành công</p>
+                                    <h3 class="stat-value">98.5%</h3>
+                                    <p class="stat-trend">📈 +2.5% tuần này</p>
+                                </div>
+                                <div class="stat-icon">📈</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Thời gian TB</p>
+                                    <h3 class="stat-value">0.8s</h3>
+                                </div>
+                                <div class="stat-icon">⏱️</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📋</div>
+                            <div>
+                                <h3 class="card-title">Hoạt Động Gần Đây</h3>
+                                <p class="card-desc">Các phân tích MD5 mới nhất</p>
+                            </div>
+                        </div>
+                        <div id="activityList">
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <div class="activity-md5">f143ecd28fc3006cce44a8f32d...</div>
+                                    <div class="activity-time">2 phút trước</div>
+                                </div>
+                                <div class="activity-badge">Tài 65%</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-info">
+                                    <div class="activity-md5">a8b3c9d2e1f0456789abcdef1...</div>
+                                    <div class="activity-time">15 phút trước</div>
+                                </div>
+                                <div class="activity-badge">Xỉu 72%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Page -->
+                <div id="analysis" class="page">
+                    <div class="page-header">
+                        <h2>AI Robot MD5</h2>
+                        <p>Nhập mã MD5 để phân tích kết quả Tài/Xỉu</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">✨</div>
+                            <div>
+                                <h3 class="card-title">AI Robot MD5</h3>
+                                <p class="card-desc">Phân Tích MD5</p>
+                            </div>
+                        </div>
+
+                        <div class="md5-input-group">
+                            <input type="text" id="md5Input" class="md5-input" placeholder="f143ecd28fc3006cce44a8f32d1abfbb" maxlength="32">
+                            <button class="btn-analyze" onclick="analyzeMD5()">Phân tích</button>
+                        </div>
+
+                        <div id="resultsSection" class="results-section">
+                            <div class="md5-display">
+                                <div>
+                                    <span style="color: var(--text-secondary);">MD5: </span>
+                                    <code id="displayMD5"></code>
+                                </div>
+                                <button class="btn-copy" onclick="copyMD5()">📋 Sao chép</button>
+                            </div>
+
+                            <div class="percentage-grid">
+                                <div class="percentage-card tai">
+                                    <p class="percentage-label">Tài</p>
+                                    <h3 class="percentage-value" id="taiPercent">0%</h3>
+                                    <p class="percentage-count" id="taiCount">0 phiên</p>
+                                </div>
+                                <div class="percentage-card xiu">
+                                    <p class="percentage-label">Xỉu</p>
+                                    <h3 class="percentage-value" id="xiuPercent">0%</h3>
+                                    <p class="percentage-count" id="xiuCount">0 phiên</p>
+                                </div>
+                            </div>
+
+                            <div id="resultsList" class="results-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Page -->
+                <div id="statistics" class="page">
+                    <div class="page-header">
+                        <h2>Thống Kê</h2>
+                        <p>Xem các chỉ số và phân tích chi tiết</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Phân tích hôm nay</p>
+                                    <h3 class="stat-value">1,247</h3>
+                                    <p class="stat-trend">📈 +12% so với hôm qua</p>
+                                </div>
+                                <div class="stat-icon">📊</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Key đang hoạt động</p>
+                                    <h3 class="stat-value">89</h3>
+                                    <p class="stat-trend">📈 +3 key mới</p>
+                                </div>
+                                <div class="stat-icon">🔑</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Tỷ lệ thành công</p>
+                                    <h3 class="stat-value">98.5%</h3>
+                                    <p class="stat-trend">📈 +2.5% tuần này</p>
+                                </div>
+                                <div class="stat-icon">📈</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-header">
+                                <div>
+                                    <p class="stat-label">Thời gian TB</p>
+                                    <h3 class="stat-value">0.8s</h3>
+                                </div>
+                                <div class="stat-icon">⏱️</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📊</div>
+                            <div>
+                                <h3 class="card-title">Biểu Đồ Thống Kê</h3>
+                                <p class="card-desc">Tỷ lệ Tài/Xỉu tổng hợp</p>
+                            </div>
+                        </div>
+                        <canvas id="statsChart" height="80"></canvas>
+                    </div>
+                </div>
+
+                <!-- Contact Page -->
+                <div id="contact" class="page">
+                    <div class="page-header">
+                        <h2>Liên Hệ</h2>
+                        <p>Liên hệ với chúng tôi để được hỗ trợ hoặc nhận key</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">💬</div>
+                                <div>
+                                    <h3 class="card-title">Liên Hệ Với Chúng Tôi</h3>
+                                    <p class="card-desc">Gửi tin nhắn để được hỗ trợ</p>
+                                </div>
+                            </div>
+
+                            <form onsubmit="sendMessage(event)">
+                                <div class="form-group">
+                                    <label class="form-label">Họ và tên</label>
+                                    <input type="text" class="form-input" placeholder="Nguyen Quoc Trong" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" placeholder="email@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tin nhắn</label>
+                                    <textarea class="form-textarea" placeholder="Nội dung cần hỗ trợ..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn">📨 Gửi tin nhắn</button>
+                            </form>
+                        </div>
+
+                        <div>
+                            <div class="telegram-card">
+                                <div class="telegram-icon">📱</div>
+                                <p class="telegram-title">Admin Telegram</p>
+                                <p class="telegram-username">@TThien_Admin</p>
+                                <button class="btn-telegram" onclick="window.open('https://t.me/TThien_Admin', '_blank')">
+                                    Liên hệ qua Telegram
+                                </button>
+                                
+                                <div class="info-boxes">
+                                    <div class="info-box">
+                                        <p class="info-box-title">Giờ hỗ trợ</p>
+                                        <p class="info-box-text">Thứ 2 - Chủ nhật: 8:00 - 22:00</p>
+                                    </div>
+                                    <div class="info-box">
+                                        <p class="info-box-title">Thời gian phản hồi</p>
+                                        <p class="info-box-text">Trung bình dưới 5 phút</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
